@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STORY — Denim Crafted to Last</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="180 130 500 560"%3E%3Crect x="180" y="130" width="500" height="560" rx="110" fill="%230a0a0c"/%3E%3Cpath d="M540 265 C540 195 440 170 400 170 C320 170 265 218 265 293 C265 363 330 388 400 410 C475 434 545 462 545 537 C545 622 450 652 400 652 C320 652 255 612 255 542" fill="none" stroke="%23c9ccd3" stroke-width="24" stroke-linecap="round" stroke-dasharray="34 22"/%3E%3Cpath d="M607 212 C 575 258, 568 300, 596 350" fill="none" stroke="%23c1121f" stroke-width="6" stroke-linecap="round"/%3E%3Cline x1="540" y1="265" x2="614" y2="205" stroke="%23c9ccd3" stroke-width="9" stroke-linecap="round"/%3E%3Ccircle cx="607" cy="212" r="5.5" fill="%230a0a0c"/%3E%3C/svg%3E">
 <style>
 :root{
   --black:#0a0a0c; --panel:#121216; --crimson:#c1121f; --crimson-d:#7a0c14;
@@ -18,7 +19,7 @@ button{cursor:pointer;font-family:Helvetica,Arial,sans-serif}
 img{max-width:100%;display:block}
 
 /* ---------- LOADER ---------- */
-#loader{position:fixed;inset:0;background:var(--black);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+#loader{display:none;position:fixed;inset:0;background:var(--black);z-index:200;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
 #loader.done{opacity:0;visibility:hidden}
 #loader .lg{font-size:clamp(3rem,10vw,7rem);letter-spacing:.35em;font-weight:bold;color:var(--txt);display:flex}
 #loader .lg span{opacity:0;transform:translateY(40px);animation:ltr .9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -28,12 +29,39 @@ img{max-width:100%;display:block}
 #loader .pct{margin-top:12px;font-family:Helvetica,sans-serif;font-size:.75rem;letter-spacing:.3em;color:var(--mut)}
 
 /* ---------- INTRO ---------- */
-#intro{position:fixed;inset:0;z-index:150;background:radial-gradient(ellipse at 50% 60%,#1a0508 0%,var(--black) 65%);display:flex;align-items:center;justify-content:center;transition:opacity 1.2s,visibility 1.2s}
+#loadrow{position:absolute;top:9vh;left:50%;transform:translateX(-50%);width:min(520px,74vw);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .5s}
+#loadrow.done{opacity:0;pointer-events:none}
+#loadrow .bar{width:100%;height:2px;background:#26262c;position:relative}
+#loadrow .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--crimson),#ff5a5a);transition:width .16s}
+#loadrow .pct{font-family:Helvetica,sans-serif;font-size:.75rem;letter-spacing:.3em;color:var(--mut)}
+#flyNeedle{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;z-index:6}
+#flyNeedle svg{position:absolute;left:-54px;top:-20px;transform-origin:54px 20px}
+#wordSvg{height:20vmin;max-width:82vw;width:auto;filter:drop-shadow(0 0 18px rgba(193,18,31,.25))}
+.wSt{opacity:0;transition:opacity .45s}
+.wSt.on{opacity:1}
+
+#intro{position:fixed;inset:0;z-index:150;background:radial-gradient(ellipse at 50% 60%,#1a0508 0%,var(--black) 65%);display:flex;flex-direction:column;gap:2.5vmin;align-items:center;justify-content:center;transition:opacity 1.2s,visibility 1.2s}
+.intrologo{height:34vmin;max-width:78vw;width:auto;filter:drop-shadow(0 0 22px rgba(193,18,31,.28))}
+.sewGuide{opacity:0}
+#intro.sew .sewGuide{animation:sewfade .5s forwards}
+@keyframes sewfade{to{opacity:1}}
+.sewSolid{stroke-dasharray:1700 1700;stroke-dashoffset:1700;opacity:1}
+#intro.sew .sewSolid{animation:sewdraw 2.3s 0s linear forwards,sewhide .4s 1.95s forwards}
+.sewRed{stroke-dasharray:1700 1700;stroke-dashoffset:1700}
+#intro.sew .sewRed{animation:sewdraw 2.3s .15s linear forwards}
+@keyframes sewdraw{to{stroke-dashoffset:0}}
+@keyframes sewhide{to{opacity:0}}
+.sewStitch{opacity:0}
+#intro.sew .sewStitch{animation:sewfade .5s 1.9s forwards}
+
 #intro.done{opacity:0;visibility:hidden}
-#intro h1{font-size:clamp(4rem,16vw,12rem);letter-spacing:.3em;background:linear-gradient(120deg,#555 0%,var(--silver) 30%,#fff 50%,var(--silver) 70%,#555 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite, rise 1.4s cubic-bezier(.2,.8,.2,1)}
+#intro h1{font-size:clamp(4rem,16vw,12rem);letter-spacing:.3em;background:linear-gradient(120deg,#555 0%,var(--silver) 30%,#fff 50%,var(--silver) 70%,#555 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+#intro h1{display:none}
+#intro p{opacity:0}
 @keyframes shine{to{background-position:200% center}}
 @keyframes rise{from{opacity:0;transform:scale(.92);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
-#intro p{position:absolute;bottom:18%;font-family:Helvetica,sans-serif;letter-spacing:.5em;font-size:.8rem;color:var(--mut);animation:rise 1.6s .5s backwards}
+#intro p{position:absolute;bottom:18%;font-family:Helvetica,sans-serif;letter-spacing:.5em;font-size:.8rem;color:var(--mut)}
+#intro.worddone p{animation:rise .9s both}
 #intro .ring{position:absolute;width:60vmin;height:60vmin;border:1px solid rgba(193,18,31,.35);border-radius:50%;animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.08);opacity:1}}
 #skipIntro{position:absolute;bottom:6%;right:6%;background:none;border:1px solid #333;color:var(--mut);padding:.6rem 1.4rem;letter-spacing:.25em;font-size:.7rem;transition:.3s}
@@ -45,7 +73,8 @@ img{max-width:100%;display:block}
 
 /* ---------- NAV ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1rem,4vw,3rem);background:rgba(10,10,12,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,204,211,.08)}
-nav .logo{font-size:1.5rem;letter-spacing:.4em;font-weight:bold}
+nav .logo{font-size:1.5rem;letter-spacing:.4em;font-weight:bold;display:flex;align-items:center;gap:.6rem}
+.logomark{height:1.6rem;width:auto;flex:none}
 nav .logo b{color:var(--crimson)}
 nav .links{display:flex;gap:2rem;font-family:Helvetica,sans-serif;font-size:.78rem;letter-spacing:.22em}
 nav .links a{color:var(--mut);transition:.3s;position:relative}
@@ -219,16 +248,18 @@ footer li a:hover{color:var(--txt)}
 </style>
 </head>
 <body>
-<div id="loader">
-  <div class="lg"><span style="animation-delay:.05s">S</span><span style="animation-delay:.15s">T</span><span style="animation-delay:.25s">O</span><span style="animation-delay:.35s">R</span><span style="animation-delay:.45s">Y</span></div>
-  <div class="bar"><i id="bar"></i></div>
-  <div class="pct" id="pct">0%</div>
-</div>
 
 <div id="intro">
   <div class="ring"></div>
+  <svg id="introSvg" class="intrologo" viewBox="140 100 620 640" aria-hidden="true"><path class="sewGuide" d="M540 265 C540 195 440 170 400 170 C320 170 265 218 265 293 C265 363 330 388 400 410 C475 434 545 462 545 537 C545 622 450 652 400 652 C320 652 255 612 255 542" fill="none" stroke="#232329" stroke-width="26" stroke-linecap="round"/><path id="sewPath" class="sewSolid" d="M540 265 C540 195 440 170 400 170 C320 170 265 218 265 293 C265 363 330 388 400 410 C475 434 545 462 545 537 C545 622 450 652 400 652 C320 652 255 612 255 542" fill="none" stroke="#c9ccd3" stroke-width="24" stroke-linecap="round"/><path class="sewRed" d="M540 265 C540 195 440 170 400 170 C320 170 265 218 265 293 C265 363 330 388 400 410 C475 434 545 462 545 537 C545 622 450 652 400 652 C320 652 255 612 255 542" transform="translate(13,15)" fill="none" stroke="#c1121f" stroke-width="5" stroke-linecap="round"/><path class="sewStitch" d="M540 265 C540 195 440 170 400 170 C320 170 265 218 265 293 C265 363 330 388 400 410 C475 434 545 462 545 537 C545 622 450 652 400 652 C320 652 255 612 255 542" fill="none" stroke="#c9ccd3" stroke-width="24" stroke-linecap="round" stroke-dasharray="34 22"/></svg>
   <h1>STORY</h1>
   <p>DENIM FACTORY</p>
+  <svg id="wordSvg" viewBox="0 0 1000 260" aria-hidden="true"><g transform="translate(-49,0)"><g class="ltr"><path class="wRed" d="M288 72 C268 44 196 42 182 78 C169 112 206 132 240 148 C272 163 300 182 288 208 C276 236 202 244 176 218" transform="translate(7,8)" fill="none" stroke="#c1121f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="wSt" d="M288 72 C268 44 196 42 182 78 C169 112 206 132 240 148 C272 163 300 182 288 208 C276 236 202 244 176 218" fill="none" stroke="#c9ccd3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24 15"/></g><g class="ltr"><path class="wRed" d="M345 60 L455 60 L400 60 L400 215" transform="translate(7,8)" fill="none" stroke="#c1121f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="wSt" d="M345 60 L455 60 L400 60 L400 215" fill="none" stroke="#c9ccd3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24 15"/></g><g class="ltr"><path class="wRed" d="M570 52 C522 52 500 96 500 133 C500 171 522 214 570 214 C618 214 640 171 640 133 C640 96 618 52 570 52 Z" transform="translate(7,8)" fill="none" stroke="#c1121f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="wSt" d="M570 52 C522 52 500 96 500 133 C500 171 522 214 570 214 C618 214 640 171 640 133 C640 96 618 52 570 52 Z" fill="none" stroke="#c9ccd3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24 15"/></g><g class="ltr"><path class="wRed" d="M672 215 L672 62 C762 62 762 134 672 134 L772 215" transform="translate(7,8)" fill="none" stroke="#c1121f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="wSt" d="M672 215 L672 62 C762 62 762 134 672 134 L772 215" fill="none" stroke="#c9ccd3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24 15"/></g><g class="ltr"><path class="wRed" d="M815 62 L868 134 L922 62 L868 134 L868 215" transform="translate(7,8)" fill="none" stroke="#c1121f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="wSt" d="M815 62 L868 134 L922 62 L868 134 L868 215" fill="none" stroke="#c9ccd3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24 15"/></g></g></svg>
+  <div id="loadrow">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+  <div id="flyNeedle"><svg viewBox="0 0 60 30" width="60" aria-hidden="true"><line x1="8" y1="20" x2="54" y2="20" stroke="#e8e9ee" stroke-width="6" stroke-linecap="round"/><circle cx="13" cy="20" r="4" fill="#0a0a0c" stroke="#e8e9ee" stroke-width="2.5"/><path d="M13 20 C 4 12, 2 6, 6 2" fill="none" stroke="#c1121f" stroke-width="4" stroke-linecap="round"/></svg></div>
   <button id="skipIntro" class="sans">SKIP</button>
 </div>
 
@@ -236,7 +267,7 @@ footer li a:hover{color:var(--txt)}
 <div id="glow"></div>
 
 <nav>
-  <a class="logo" href="#top">STOR<b>Y</b></a>
+  <a class="logo" href="#top"><svg class="logomark" viewBox="225 145 420 530" aria-hidden="true"><g id="smark"><path d="M540 265 C540 195 440 170 400 170 C320 170 265 218 265 293 C265 363 330 388 400 410 C475 434 545 462 545 537 C545 622 450 652 400 652 C320 652 255 612 255 542" fill="none" stroke="#c9ccd3" stroke-width="36" stroke-linecap="round" stroke-dasharray="64 38"/><path d="M607 212 C 575 258, 568 300, 596 350" fill="none" stroke="#c1121f" stroke-width="8" stroke-linecap="round"/><line x1="540" y1="265" x2="618" y2="202" stroke="#c9ccd3" stroke-width="12" stroke-linecap="round"/><circle cx="611" cy="209" r="7" fill="#0a0a0c"/></g></svg><span>STOR<b>Y</b></span></a>
   <div class="links">
     <a href="#collections">COLLECTIONS</a>
     <a href="#shop">SHOP</a>
@@ -322,7 +353,7 @@ footer li a:hover{color:var(--txt)}
 
 <footer>
   <div>
-    <div class="logo" style="font-size:1.6rem;letter-spacing:.4em;margin-bottom:1rem">STOR<b style="color:var(--crimson)">Y</b></div>
+    <div class="logo" style="font-size:1.6rem;letter-spacing:.4em;margin-bottom:1rem"><svg class="logomark" viewBox="225 145 420 530" style="height:2rem;vertical-align:-.35rem;margin-right:.7rem" aria-hidden="true"><use href="#smark"/></svg>STOR<b style="color:var(--crimson)">Y</b></div>
     <p>A denim factory that tells its own story. Every pair is cut, sewn and washed under one roof, then delivered straight to you.</p>
   </div>
   <div><h6>POLICIES</h6><ul><li><a href="#">Shipping &amp; Delivery</a></li><li><a href="#">Exchanges &amp; Refunds</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Size Guide</a></li></ul></div>
@@ -459,12 +490,69 @@ const cv=document.getElementById("particles"),cx=cv.getContext("2d");let PW,PH,p
 function pInit(){PW=cv.width=innerWidth;PH=cv.height=innerHeight;ps=Array.from({length:60},()=>({x:Math.random()*PW,y:Math.random()*PH,r:Math.random()*1.6+.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,a:Math.random()*.5+.15}));}
 function pTick(){cx.clearRect(0,0,PW,PH);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=PW;if(p.x>PW)p.x=0;if(p.y<0)p.y=PH;if(p.y>PH)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(201,204,211,${p.a})`;cx.fill();});requestAnimationFrame(pTick);}
 pInit();pTick();addEventListener("resize",pInit);
-if(location.hash.indexOf("nointro")>-1){document.getElementById("loader").style.display="none";document.getElementById("intro").style.display="none";document.querySelectorAll(".reveal").forEach(e=>e.classList.add("in"));}
+if(location.hash.indexOf("nointro")>-1){document.getElementById("intro").style.display="none";document.querySelectorAll(".reveal").forEach(e=>e.classList.add("in"));}
 const glow=document.getElementById("glow");
 addEventListener("mousemove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";});
-/* loader */
-let pc=0;const lt=setInterval(()=>{pc=Math.min(100,pc+Math.random()*16);document.getElementById("bar").style.width=pc+"%";document.getElementById("pct").textContent=Math.floor(pc)+"%";if(pc>=100){clearInterval(lt);document.getElementById("loader").classList.add("done");setTimeout(()=>document.getElementById("intro").classList.add("done"),2400);}},160);
-document.getElementById("skipIntro").onclick=()=>{document.getElementById("loader").classList.add("done");document.getElementById("intro").classList.add("done");};
+/* unified intro: bar at top with needle riding it; at 100% the bar fades, the same needle drops, sews the S, then writes STORY */
+const introEl=document.getElementById("intro");
+let introDead=false;
+function introDone(){if(introDead)return;introDead=true;introEl.classList.add("done");}
+const fly=document.getElementById("flyNeedle");
+function setNdl(x,y,a){fly.style.opacity=1;fly.style.transform="translate("+x+"px,"+y+"px)";fly.firstElementChild.style.transform="rotate("+a+"deg)";}
+function scr(el,pt){const owner=el.ownerSVGElement;const p=owner.createSVGPoint();p.x=pt.x;p.y=pt.y;const r=p.matrixTransform(el.getScreenCTM());return{x:r.x,y:r.y};}
+function tanA(path,k,len){const p0=path.getPointAtLength(Math.max(0,k*len-1.5)),p1=path.getPointAtLength(Math.min(len,k*len+1.5));return Math.atan2(p1.y-p0.y,p1.x-p0.x)*180/Math.PI;}
+function moveNdl(x0,y0,a0,x1,y1,a1,dur,cb){const t0=performance.now();function f(t){if(introDead)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setNdl(x0+(x1-x0)*e,y0+(y1-y0)*e,a0+(a1-a0)*e);if(k<1)requestAnimationFrame(f);else if(cb)cb();}requestAnimationFrame(f);}
+const sSvg=document.getElementById("introSvg"),sPath=document.getElementById("sewPath"),sL=sPath.getTotalLength();
+function sewS(cb){
+ introEl.classList.add("sew");
+ const t0=performance.now(),DUR=2300;let lastA=90;
+ function f(t){if(introDead)return;const k=Math.min(1,(t-t0)/DUR);
+  const pt=sPath.getPointAtLength(k*sL);let a=tanA(sPath,k,sL);
+  const kb=Math.min(1,k/0.15);a=90+(a-90)*kb;lastA=a;
+  const sp=scr(sPath,pt);setNdl(sp.x,sp.y,a);
+  if(k<1)requestAnimationFrame(f);else if(cb)cb(lastA);}
+ requestAnimationFrame(f);
+}
+const wSvg=document.getElementById("wordSvg");
+const wLtrs=Array.from(wSvg.querySelectorAll(".ltr")).map(g=>{const r=g.querySelector(".wRed");return{red:r,st:g.querySelector(".wSt"),len:r.getTotalLength()};});
+wLtrs.forEach(l=>{l.red.style.strokeDasharray=l.len;l.red.style.strokeDashoffset=l.len;});
+function drawWord(i,cb){
+ if(i>=wLtrs.length){if(cb)cb();return;}
+ const l=wLtrs[i],t0=performance.now(),DUR=Math.max(380,l.len*1.35);let lastA=0;
+ function f(t){if(introDead)return;const k=Math.min(1,(t-t0)/DUR);
+  const pt=l.red.getPointAtLength(k*l.len);const a=tanA(l.red,k,l.len);lastA=a;
+  l.red.style.strokeDashoffset=l.len*(1-k);
+  const sp=scr(l.red,pt);setNdl(sp.x,sp.y,a);
+  if(k<1)requestAnimationFrame(f);
+  else{l.st.classList.add("on");
+   const nx=wLtrs[i+1];
+   if(nx){const s0=scr(l.red,l.red.getPointAtLength(l.len)),s1=scr(nx.red,nx.red.getPointAtLength(0));
+    moveNdl(s0.x,s0.y,lastA,s1.x,s1.y,tanA(nx.red,0,nx.len),170,()=>drawWord(i+1,cb));}
+   else if(cb)cb();}}
+ requestAnimationFrame(f);
+}
+let pc=0;const barEl=document.getElementById("bar"),pctEl=document.getElementById("pct");
+function barTick(){const r=barEl.getBoundingClientRect();setNdl(r.right-2,r.top+r.height/2,0);}
+const lt=setInterval(()=>{if(introDead){clearInterval(lt);return;}
+ pc=Math.min(100,pc+2+Math.random()*8);barEl.style.width=pc+"%";pctEl.textContent=Math.floor(pc)+"%";barTick();
+ if(pc>=100){clearInterval(lt);
+  setTimeout(()=>{if(introDead)return;
+   const r=barEl.getBoundingClientRect();
+   document.getElementById("loadrow").classList.add("done");
+   const s0=scr(sPath,sPath.getPointAtLength(0));
+   moveNdl(r.right-2,r.top+r.height/2,0,s0.x,s0.y,90,520,()=>{
+    sewS(lastA=>{
+     const e=scr(sPath,sPath.getPointAtLength(sL));
+     const w0=scr(wLtrs[0].red,wLtrs[0].red.getPointAtLength(0));
+     moveNdl(e.x,e.y,lastA,w0.x,w0.y,tanA(wLtrs[0].red,0,wLtrs[0].len),260,()=>{
+      drawWord(0,()=>{
+       introEl.classList.add("worddone");
+       setTimeout(introDone,1500);
+      });
+     });
+    });
+   });},300);}},140);
+document.getElementById("skipIntro").onclick=()=>{clearInterval(lt);introDone();};
 /* scroll reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
