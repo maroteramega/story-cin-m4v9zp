@@ -46,13 +46,13 @@ img{max-width:100%;display:block}
 #intro.sew .sewGuide{animation:sewfade .5s forwards}
 @keyframes sewfade{to{opacity:1}}
 .sewSolid{stroke-dasharray:1700 1700;stroke-dashoffset:1700;opacity:1}
-#intro.sew .sewSolid{animation:sewdraw 2.3s 0s linear forwards,sewhide .4s 1.95s forwards}
+#intro.sew .sewSolid{animation:sewdraw .85s 0s linear forwards,sewhide .25s .68s forwards}
 .sewRed{stroke-dasharray:1700 1700;stroke-dashoffset:1700}
-#intro.sew .sewRed{animation:sewdraw 2.3s .15s linear forwards}
+#intro.sew .sewRed{animation:sewdraw .85s .06s linear forwards}
 @keyframes sewdraw{to{stroke-dashoffset:0}}
 @keyframes sewhide{to{opacity:0}}
 .sewStitch{opacity:0}
-#intro.sew .sewStitch{animation:sewfade .5s 1.9s forwards}
+#intro.sew .sewStitch{animation:sewfade .35s .68s forwards}
 
 #intro.done{opacity:0;visibility:hidden}
 #intro h1{font-size:clamp(4rem,16vw,12rem);letter-spacing:.3em;background:linear-gradient(120deg,#555 0%,var(--silver) 30%,#fff 50%,var(--silver) 70%,#555 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -505,7 +505,7 @@ function moveNdl(x0,y0,a0,x1,y1,a1,dur,cb){const t0=performance.now();function f
 const sSvg=document.getElementById("introSvg"),sPath=document.getElementById("sewPath"),sL=sPath.getTotalLength();
 function sewS(cb){
  introEl.classList.add("sew");
- const t0=performance.now(),DUR=2300;let lastA=90;
+ const t0=performance.now(),DUR=850;let lastA=90;
  function f(t){if(introDead)return;const k=Math.min(1,(t-t0)/DUR);
   const pt=sPath.getPointAtLength(k*sL);let a=tanA(sPath,k,sL);
   const kb=Math.min(1,k/0.15);a=90+(a-90)*kb;lastA=a;
@@ -518,7 +518,7 @@ const wLtrs=Array.from(wSvg.querySelectorAll(".ltr")).map(g=>{const r=g.querySel
 wLtrs.forEach(l=>{l.red.style.strokeDasharray=l.len;l.red.style.strokeDashoffset=l.len;});
 function drawWord(i,cb){
  if(i>=wLtrs.length){if(cb)cb();return;}
- const l=wLtrs[i],t0=performance.now(),DUR=Math.max(380,l.len*1.35);let lastA=0;
+ const l=wLtrs[i],t0=performance.now(),DUR=Math.max(140,l.len*0.38);let lastA=0;
  function f(t){if(introDead)return;const k=Math.min(1,(t-t0)/DUR);
   const pt=l.red.getPointAtLength(k*l.len);const a=tanA(l.red,k,l.len);lastA=a;
   l.red.style.strokeDashoffset=l.len*(1-k);
@@ -527,31 +527,31 @@ function drawWord(i,cb){
   else{l.st.classList.add("on");
    const nx=wLtrs[i+1];
    if(nx){const s0=scr(l.red,l.red.getPointAtLength(l.len)),s1=scr(nx.red,nx.red.getPointAtLength(0));
-    moveNdl(s0.x,s0.y,lastA,s1.x,s1.y,tanA(nx.red,0,nx.len),170,()=>drawWord(i+1,cb));}
+    moveNdl(s0.x,s0.y,lastA,s1.x,s1.y,tanA(nx.red,0,nx.len),70,()=>drawWord(i+1,cb));}
    else if(cb)cb();}}
  requestAnimationFrame(f);
 }
 let pc=0;const barEl=document.getElementById("bar"),pctEl=document.getElementById("pct");
 function barTick(){const r=barEl.getBoundingClientRect();setNdl(r.right-2,r.top+r.height/2,0);}
 const lt=setInterval(()=>{if(introDead){clearInterval(lt);return;}
- pc=Math.min(100,pc+2+Math.random()*8);barEl.style.width=pc+"%";pctEl.textContent=Math.floor(pc)+"%";barTick();
+ pc=Math.min(100,pc+3+Math.random()*7);barEl.style.width=pc+"%";pctEl.textContent=Math.floor(pc)+"%";barTick();
  if(pc>=100){clearInterval(lt);
   setTimeout(()=>{if(introDead)return;
    const r=barEl.getBoundingClientRect();
    document.getElementById("loadrow").classList.add("done");
    const s0=scr(sPath,sPath.getPointAtLength(0));
-   moveNdl(r.right-2,r.top+r.height/2,0,s0.x,s0.y,90,520,()=>{
+   moveNdl(r.right-2,r.top+r.height/2,0,s0.x,s0.y,90,200,()=>{
     sewS(lastA=>{
      const e=scr(sPath,sPath.getPointAtLength(sL));
      const w0=scr(wLtrs[0].red,wLtrs[0].red.getPointAtLength(0));
-     moveNdl(e.x,e.y,lastA,w0.x,w0.y,tanA(wLtrs[0].red,0,wLtrs[0].len),260,()=>{
+     moveNdl(e.x,e.y,lastA,w0.x,w0.y,tanA(wLtrs[0].red,0,wLtrs[0].len),110,()=>{
       drawWord(0,()=>{
        introEl.classList.add("worddone");
-       setTimeout(introDone,1500);
+       setTimeout(introDone,500);
       });
      });
     });
-   });},300);}},140);
+   });},100);}},60);
 document.getElementById("skipIntro").onclick=()=>{clearInterval(lt);introDone();};
 /* scroll reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
