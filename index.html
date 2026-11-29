@@ -248,6 +248,30 @@ footer li a:hover{color:var(--txt)}
 </style>
 </head>
 <body>
+<style>
+.gate{position:fixed;inset:0;background:linear-gradient(135deg,#3b2f2f,#5c4a3a);z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity .4s;padding:16px}
+.gate.hide{opacity:0;pointer-events:none}
+.gcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:34px 30px;text-align:center;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.gcard .gic{font-size:38px;margin-bottom:8px}
+.gcard h2{color:#f5ead9;margin:0 0 6px;font-size:26px;letter-spacing:3px}
+.gcard p{color:#e6d7c3;margin:0 0 16px;font-size:14px;font-family:sans-serif}
+.gcard input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:17px;text-align:center;outline:none;box-sizing:border-box}
+.gcard input::placeholder{color:#cbb89f}
+.gcard button{width:100%;margin-top:12px;padding:12px;border:none;border-radius:10px;background:#d4a94e;color:#2b2119;font-size:16px;font-weight:700;cursor:pointer}
+.gerr{color:#ffb3a7;font-size:13px;min-height:18px;margin-top:8px;font-family:sans-serif}
+</style>
+<div id="gate" class="gate"><div class="gcard"><div class="gic">&#128274;</div><h2>STORY</h2><p>أدخل كلمة المرور للدخول</p><input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="كلمة المرور"><button id="go">دخول</button><div class="gerr" id="gerr"></div></div></div>
+<script>
+var PHASH='c1f330d0aff31c1c87403f1e4347bcc21aff7c179908723535f2b31723702525';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function unlock(){document.getElementById('gate').classList.add('hide');document.body.style.overflow='';setTimeout(function(){var g=document.getElementById('gate');if(g)g.remove()},450)}
+async function tryPass(){var v=document.getElementById('pw').value.trim();if(await sha(v)===PHASH){sessionStorage.setItem('unlocked','1');unlock()}else{document.getElementById('gerr').textContent='كلمة المرور غير صحيحة، حاول مرة أخرى';document.getElementById('pw').value='';document.getElementById('pw').focus()}}
+document.getElementById('go').addEventListener('click',tryPass);
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryPass()});
+document.body.style.overflow='hidden';
+if(sessionStorage.getItem('unlocked')) unlock(); else document.getElementById('pw').focus();
+</script>
+
 
 <div id="intro">
   <div class="ring"></div>
