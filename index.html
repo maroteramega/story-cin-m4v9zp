@@ -788,6 +788,73 @@ setLang(LANG,true);
 
 
 </script>
+<script id="bk">
+/* back-button layers: Back closes the open drawer/modal/menu instead of leaving the site */
+(function(){
+if(window.__bk)return;window.__bk=1;
+var TOK=['on','open','show','shown'],SKIP=/toast|float|fab|to-?top|progress|glow|particles|intro|cartbar|scrim-fake/i;
+var stack=[],depth=0,ignore=0,guard=0;var _rs=history.replaceState;history.replaceState=function(s,t,u){if(s==null&&history.state&&history.state.lyr)s=history.state;return _rs.call(history,s,t,u)};
+function has(e){for(var i=0;i<TOK.length;i++)if(e.classList.contains(TOK[i]))return true;return false}
+function cand(e){
+ if(e.nodeType!==1||e===document.body||e===document.documentElement)return false;
+ if(SKIP.test(e.id+' '+(typeof e.className==='string'?e.className:'')))return false;
+ if(!has(e))return false;
+ var c=getComputedStyle(e);if(c.position!=='fixed')return false;
+ if(c.display==='none')return false;
+ return (e.offsetWidth>40&&e.offsetHeight>40)||(c.position==='fixed'&&e.children.length>0&&e.offsetHeight>0);
+}
+function layerOpen(l){return l.v?true:l.els.some(function(e){return has(e)&&e.isConnected})}
+function sync(){
+ var m=0;stack.forEach(function(l){if(layerOpen(l)&&l.d>m)m=l.d});
+ if(depth>m){ignore++;var n=depth-m;depth=m;history.go(-n)}
+}
+function closeLayer(l){
+ var i=stack.indexOf(l);if(i>=0)stack.splice(i,1);
+ if(l.v){try{l.undo()}catch(x){}return}
+ guard++;
+ l.els.forEach(function(e){
+  if(!has(e))return;
+  var b=e.querySelector('[data-close],[aria-label*="lose"],[aria-label*="غلاق"],[aria-label*="إغلاق"],.close,.cls,.x,.mclose,.drawer-x,.dx,button[class*="close"]');
+  if(b){b.click()}
+ });
+ setTimeout(function(){
+  l.els.forEach(function(e){if(has(e)){var bd=e.matches('.modal,.scrim,#overlay,#ov')?e:null;if(bd){bd.click()}}});
+  setTimeout(function(){l.els.forEach(function(e){if(has(e))TOK.forEach(function(t){e.classList.remove(t)})});
+   if(!stack.some(layerOpen)){['lock','noscroll','no-scroll','modal-open','scroll-lock'].forEach(function(c){document.body.classList.remove(c);document.documentElement.classList.remove(c)});document.body.style.overflow=''}
+   guard--;sync();
+  },80);
+ },80);
+}
+function push(l){l.d=++depth;stack.push(l);history.pushState({lyr:l.d},'')}
+var mo=new MutationObserver(function(ms){
+ var opened=[],changed=false;
+ ms.forEach(function(m){
+  var e=m.target;
+  if(cand(e)&&opened.indexOf(e)<0&&!stack.some(function(l){return l.els.indexOf(e)>=0&&layerOpen(l)}))opened.push(e);
+  else changed=true;
+ });
+ if(opened.length){
+  // drop layers whose elements just got replaced
+  push({els:opened});
+ }
+ // closed by UI
+ stack=stack.filter(function(l){return layerOpen(l)});
+ sync();
+});
+function start(){mo.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']})}
+window.addEventListener('popstate',function(ev){
+ var nd=(ev.state&&ev.state.lyr)||0;
+ if(ignore>0){ignore--;depth=nd;return}
+ depth=nd;
+ stack.filter(function(l){return l.d>nd}).forEach(closeLayer);
+ // layers that were already closed by UI leave empty history; sync collapses them
+ setTimeout(sync,0);
+});
+window.__bkView=function(undo){var l={v:1,undo:undo};push(l)};
+if(history.state&&history.state.lyr){history.replaceState(null,'')}
+if(document.documentElement)start();
+})();
+</script>
 </body>
 </html>
 
