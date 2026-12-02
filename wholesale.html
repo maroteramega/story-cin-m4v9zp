@@ -284,6 +284,10 @@ footer a:hover{color:var(--txt)}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.08);opacity:1}}
 #skipIntro{position:absolute;bottom:6%;right:6%;background:none;border:1px solid #333;color:var(--mut);padding:.6rem 1.4rem;letter-spacing:.25em;font-size:.7rem;transition:.3s}
 #skipIntro:hover{border-color:var(--crimson);color:var(--txt)}
+
+/* mobile fit */
+html,body{max-width:100%;overflow-x:hidden}
+@media(max-width:700px){nav.main{display:none}.brand{letter-spacing:.18em;font-size:1.05rem;gap:8px}.brand .tag{display:none}.top .in{gap:10px;height:62px}.acts{gap:8px}.acts .btn.red{padding:11px 12px;letter-spacing:.08em;font-size:.66rem}.wrap{padding:0 16px}input,select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -1076,3 +1080,4 @@ document.getElementById("skipIntro").onclick=()=>{clearInterval(lt);introDone();
 </script>
 </body>
 </html>
+
