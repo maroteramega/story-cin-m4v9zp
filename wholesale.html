@@ -655,7 +655,7 @@ function filtered(){
       if(pr < lo || pr > hi) return false;
     }
     if(q){
-      const hay = (p.sku+' '+p.name+' '+p.cats.join(' ')+' '+p.colors.map(c=>c[0]).join(' ')).toLowerCase();
+      const hay = (p.sku+' '+p.name+' '+p.cats.join(' ')+' '+p.colors.map(c=>c[0]).join(' ')+' '+[p.name].concat(p.cats,p.colors.map(c=>c[0])).map(s=>window.trS?trS(s):'').join(' ')).toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -988,7 +988,7 @@ function openJoin(){
     req.forEach(id=>{ const el=$('#'+id); const empty=!el.value.trim(); el.classList.toggle('err',empty); if(empty) bad++ });
     const msg = $('#jmsg');
     if(bad){ msg.textContent='Please fill all required fields.'; msg.classList.add('on'); return }
-    const txt = `STORY WHOLESALE — PARTNER APPLICATION\n\nName: ${g('j_name')}\nShop: ${g('j_shop')}\nPhone: ${g('j_phone')}\nWhatsApp: ${g('j_wa')}\nEmail: ${g('j_email')||'—'}\nCity: ${g('j_city')}\nGovernorate: ${g('j_gov')}\nAddress: ${g('j_addr')}\nBusiness: ${$('#j_type').value}\n\nPlease review my application for a wholesale account.`;
+    const txt = (window.STORY_LANG&&STORY_LANG()==='ar') ? joinTextAr(g,$) : `STORY WHOLESALE — PARTNER APPLICATION\n\nName: ${g('j_name')}\nShop: ${g('j_shop')}\nPhone: ${g('j_phone')}\nWhatsApp: ${g('j_wa')}\nEmail: ${g('j_email')||'—'}\nCity: ${g('j_city')}\nGovernorate: ${g('j_gov')}\nAddress: ${g('j_addr')}\nBusiness: ${$('#j_type').value}\n\nPlease review my application for a wholesale account.`;
     window.open(wa(txt), '_blank');
     msg.textContent='Application ready — send it in WhatsApp and our team will review it.'; msg.classList.add('on');
     msg.style.color='var(--ok)';
@@ -1077,6 +1077,324 @@ const lt=setInterval(()=>{if(introDead){clearInterval(lt);return;}
    });},100);}},60);
 document.getElementById("skipIntro").onclick=()=>{clearInterval(lt);introDone();};
 })();
+</script>
+<script id="i18n">
+window.__D={
+"STORY Wholesale — Denim Factory Direct (B2B)":"ستوري للجملة — مصنع دنيم مباشر للتجار",
+"WHOLESALE — DENIM FACTORY":"الجملة — مصنع الدنيم",
+"SKIP":"تخطي",
+"Wholesale":"جملة",
+"Catalog":"الكتالوج",
+"Why direct":"لماذا من المصنع",
+"Become a partner":"كن شريكًا",
+"My orders":"طلباتي",
+"Wholesale cart":"سلة الجملة",
+"Join as partner":"انضم كشريك",
+"Factory direct · B2B wholesale":"من المصنع مباشرة · جملة للتجار",
+"Stock your shop":"جهّز محلّك",
+"straight from the factory.":"مباشرة من المصنع.",
+"Denim made in our own factory: jeans, jackets and full collections. Order by colour and size, see your quantity price before you commit, and send the order to our team in one tap.":"دنيم من إنتاج مصنعنا: جينز وجاكيتات ومجموعات كاملة. اطلب حسب اللون والمقاس، وشاهد سعر كميتك قبل التأكيد، وأرسل الطلب لفريقنا بضغطة واحدة.",
+"Explore wholesale collection":"استكشف مجموعة الجملة",
+"Join as a wholesale partner":"انضم كشريك جملة",
+"Factory prices":"أسعار المصنع",
+"No middleman markup. Tiered pricing by quantity.":"بدون هامش وسيط. أسعار متدرجة حسب الكمية.",
+"Low minimum":"حد أدنى منخفض",
+"Start from 12 pieces per style, mixed sizes.":"ابدأ من 12 قطعة للستايل الواحد بمقاسات مختلطة.",
+"Size & colour mix":"تشكيلة مقاسات وألوان",
+"Build your own ratio per style in the order sheet.":"حدّد نسبتك الخاصة لكل ستايل في ورقة الطلب.",
+"Ship all Egypt":"شحن لكل مصر",
+"Delivery to your shop, confirmed with the order.":"التوصيل إلى محلك، ويتم تأكيده مع الطلب.",
+"01 — Catalog":"01 — الكتالوج",
+"Wholesale collection":"مجموعة الجملة",
+"Search by name, SKU or category…":"ابحث بالاسم أو الكود أو القسم…",
+"All sizes":"كل المقاسات",
+"All colours":"كل الألوان",
+"Any price":"أي سعر",
+"Up to 150 EGP":"حتى 150 ج.م",
+"150 – 180 EGP":"من 150 إلى 180 ج.م",
+"180 EGP and up":"180 ج.م فأكثر",
+"Any availability":"أي توفر",
+"In stock only":"المتوفر فقط",
+"New arrivals":"وصل حديثًا",
+"Best sellers":"الأكثر مبيعًا",
+"Newest first":"الأحدث أولًا",
+"Best selling":"الأكثر مبيعًا",
+"Price: low to high":"السعر: من الأقل للأعلى",
+"Price: high to low":"السعر: من الأعلى للأقل",
+"No styles match these filters. Try clearing the search.":"لا توجد ستايلات مطابقة لهذه الفلاتر. جرّب مسح البحث.",
+"02 — Why direct":"02 — لماذا من المصنع",
+"Factory direct advantages":"مميزات الشراء المباشر من المصنع",
+"Own production":"إنتاج خاص",
+"Cut, sew and finish in our factory. Restocks are produced for you, not bought from a wholesaler.":"نقص ونخيط ونُنهي في مصنعنا. إعادة التوريد تُنتج لك، ولا تُشترى من تاجر جملة.",
+"Price that scales":"سعر يقل مع الكمية",
+"The more pieces you take of a style, the lower the unit price. Every tier is shown before you add to the order.":"كلما زادت القطع التي تأخذها من ستايل، قلّ سعر القطعة. تظهر كل شريحة قبل أن تضيف إلى الطلب.",
+"Your ratio, not ours":"نسبتك أنت لا نسبتنا",
+"Choose the colour and the size breakdown yourself — mixed sizes are welcome from 12 pieces.":"اختر اللون وتوزيع المقاسات بنفسك، والمقاسات المختلطة مقبولة من 12 قطعة.",
+"03 — For retailers":"03 — للتجار",
+"Wholesale offers":"عروض الجملة",
+"04 — Partnership":"04 — الشراكة",
+"Join as a wholesale partner":"انضم كشريك جملة",
+"Send your shop details once and our team opens a wholesale file for you: your own prices, your order history and priority on new drops. Approval is done by the factory.":"أرسل بيانات محلك مرة واحدة وسيفتح لك فريقنا ملف جملة: أسعارك الخاصة، وسجل طلباتك، وأولوية في الإصدارات الجديدة. الاعتماد يتم من المصنع.",
+"Start registration":"ابدأ التسجيل",
+"WhatsApp us":"راسلنا على واتساب",
+"Denim factory · Egypt. Wholesale for shops, retailers and distributors. Prices on this page are wholesale list prices and are confirmed by our team with every order.":"مصنع دنيم · مصر. جملة للمحلات والتجار والموزعين. الأسعار في هذه الصفحة هي أسعار الجملة المبدئية ويؤكدها فريقنا مع كل طلب.",
+"Main site":"الموقع الرئيسي",
+"Contact":"تواصل معنا",
+"WhatsApp":"واتساب",
+"Branches":"الفروع",
+"© 2026 STORY — Denim Factory. All rights reserved.":"© 2026 ستوري — مصنع دنيم. جميع الحقوق محفوظة.",
+"Designed & developed by":"تصميم وتطوير",
+"Amr Mohamed Abdelrahim":"عمرو محمد عبد الرحيم",
+"Product":"المنتج",
+"Wholesale order sheet":"ورقة طلب الجملة",
+"Order details":"بيانات الطلب",
+"Wholesale partner registration":"تسجيل شريك جملة",
+"All":"الكل",
+"Men's Jeans":"جينز رجالي",
+"Women's Jeans":"جينز نسائي",
+"Denim Jackets":"جاكيتات جينز",
+"Baggy Jeans":"جينز باجي",
+"Straight Fit":"قصّة مستقيمة",
+"Slim Fit":"قصّة سليم",
+"Wide Leg":"واسع الساق",
+"New Arrivals":"وصل حديثًا",
+"Best Sellers":"الأكثر مبيعًا",
+"New":"جديد",
+"Best seller":"الأكثر مبيعًا",
+"Sold out":"نفد",
+"Low stock":"كمية قليلة",
+"View & order →":"اعرض واطلب ←",
+"Baggy Fit Jeans":"جينز باجي",
+"Straight Fit Jeans":"جينز بقصّة مستقيمة",
+"Slim Fit Jeans":"جينز سليم",
+"Wide Leg Jeans":"جينز واسع الساق",
+"High Waist Mom Jeans":"جينز مام عالي الخصر",
+"Classic Denim Jacket":"جاكيت جينز كلاسيك",
+"Oversized Denim Jacket":"جاكيت جينز أوفرسايز",
+"Denim Overshirt":"أوفرشيرت جينز",
+"Denim Midi Skirt":"جيبة جينز ميدي",
+"Cargo Denim Pants":"بنطلون كارجو جينز",
+"Denim Shorts":"شورت جينز",
+"Rigid Work Jeans":"جينز عمل صلب",
+"Wide leg, dropped crotch and a soft hand-feel. The style shops reorder most, cut in heavy 12oz denim.":"ساق واسعة وخطوة منخفضة وملمس ناعم. الستايل الذي تعيد المحلات طلبه أكثر، مقصوص من دنيم ثقيل 12 أونصة.",
+"Clean straight leg that sells all year. Mid rise, five pocket, sturdy stitching at stress points.":"ساق مستقيمة أنيقة تُباع طوال العام. خصر متوسط، خمسة جيوب، وخياطة متينة في نقاط الضغط.",
+"Stretch slim that moves with the customer. Fast seller in black and dark indigo for city shops.":"سليم بخامة مطاطة تتحرك مع العميل. سريع البيع بالأسود والنيلي الداكن لمحلات المدينة.",
+"High rise, full leg, clean hem. Our newest women's cut and the strongest new-season request.":"خصر عالٍ وساق ممتلئة وحافة نظيفة. أحدث قصّة نسائية لدينا وأكثر المطلوب في الموسم الجديد.",
+"Vintage waist, tapered leg, rigid denim. Sells in pairs in shops that stock women's basics.":"خصر كلاسيكي وساق ضيقة نحو الأسفل ودنيم صلب. يُباع بالأزواج في محلات الأساسيات النسائية.",
+"The trucker jacket: 12oz denim, copper buttons, double chest pockets. A wholesale staple.":"جاكيت التراكر: دنيم 12 أونصة وأزرار نحاسية وجيبان على الصدر. أساسي في تجارة الجملة.",
+"Dropped shoulder, boxy body, washed finish. The new-season jacket for streetwear racks.":"كتف منخفض وجسم عريض وغسلة ناعمة. جاكيت الموسم الجديد لأرفف الستريت وير.",
+"Shirt-jacket in soft 8oz denim. Light enough to sell in summer, layered in winter.":"قميص بشكل جاكيت من دنيم ناعم 8 أونصة. خفيف يُباع في الصيف ويُلبس طبقات في الشتاء.",
+"Straight midi with a front slit and a clean waistband. A easy add-on for women's denim racks.":"جيبة ميدي مستقيمة بفتحة أمامية وحزام نظيف. إضافة سهلة لأرفف الدنيم النسائي.",
+"Baggy cargo in washed denim with side pockets. The street style piece of the season.":"كارجو باجي من دنيم مغسول بجيوب جانبية. قطعة الستريت ستايل في هذا الموسم.",
+"Mid length, raw hem, sturdy twill pocketing. A fast summer add-on at a low entry price.":"طول متوسط وحافة خام وبطانة جيوب تويل متينة. إضافة صيفية سريعة بسعر دخول منخفض.",
+"Heavy rigid denim for workwear buyers. No stretch, reinforced seams, long life.":"دنيم ثقيل صلب لمشتري ملابس العمل. بدون مطاط، وخياطة مقوّاة وعمر طويل.",
+"Raw Indigo":"نيلي خام","Washed Blue":"أزرق مغسول","Jet Black":"أسود فاحم","Mid Blue":"أزرق متوسط","Dark Indigo":"نيلي داكن","Stone":"رمادي حجري","Black":"أسود","Light Blue":"أزرق فاتح","Ecru":"أكرو","Vintage Blue":"أزرق كلاسيكي","Off Black":"أسود مطفي","Light Wash":"غسلة فاتحة","Indigo":"نيلي","Sand Wash":"غسلة رملية","Graphite":"جرافيت","Blue":"أزرق",
+"50 pieces":"50 قطعة","Extra 5% off any mixed order of 50 pieces or more.":"خصم إضافي 5% على أي طلب مختلط من 50 قطعة أو أكثر.",
+"100 pieces":"100 قطعة","Free delivery inside Cairo and Giza on orders of 100 pieces.":"توصيل مجاني داخل القاهرة والجيزة للطلبات من 100 قطعة.",
+"New season":"موسم جديد","First order of the new women's cut ships with a free size run sample.":"أول طلب من القصّة النسائية الجديدة يصل مع عينة مجانية من سلسلة المقاسات.",
+"Colour":"اللون","Size & quantity":"المقاس والكمية","sold out":"نفد","Wholesale price for this style":"سعر الجملة لهذا الستايل","per piece":"للقطعة","Total pieces":"إجمالي القطع","Order total":"إجمالي الطلب",
+"You are on the best wholesale tier for this style.":"أنت في أفضل شريحة جملة لهذا الستايل.",
+"This style is currently sold out — message us for the next production run.":"هذا الستايل نفد حاليًا، راسلنا لمعرفة موعد دفعة الإنتاج القادمة.",
+"Delivery cost confirmed by our team with the order.":"يؤكد فريقنا تكلفة التوصيل مع الطلب.",
+"Delivery cost confirmed by our team with the order. Prices are wholesale list prices and are confirmed by our team with every order.":"يؤكد فريقنا تكلفة التوصيل مع الطلب. الأسعار هي أسعار الجملة المبدئية ويؤكدها فريقنا مع كل طلب.",
+"Add to wholesale order":"أضف إلى طلب الجملة",
+"Your order sheet is empty.":"ورقة الطلب فارغة.","Browse the catalog":"تصفح الكتالوج","Total":"الإجمالي","Wholesale subtotal":"إجمالي الجملة قبل الخصم","Quantity discount":"خصم الكمية","Continue to order details":"متابعة إلى بيانات الطلب",
+"Ready to order":"جاهز للطلب","Remove":"إزالة","Order summary":"ملخص الطلب",
+"Shop name *":"اسم المحل *","Contact name *":"اسم المسؤول *","Phone *":"رقم الهاتف *","WhatsApp":"واتساب","City / Governorate *":"المدينة / المحافظة *","Business type":"نوع النشاط","Shop address *":"عنوان المحل *","Notes for the factory":"ملاحظات للمصنع",
+"e.g. Denim House — Tanta":"مثال: بيت الدنيم — طنطا","Your full name":"اسمك بالكامل","01xxxxxxxxx":"رقم الموبايل","If different from phone":"إذا كان مختلفًا عن الهاتف","City — Governorate":"المدينة — المحافظة","Street, building, landmark":"الشارع، العقار، علامة مميزة","Delivery notes, timing, colour preferences…":"ملاحظات التوصيل، المواعيد، تفضيلات الألوان…",
+"Retail shop":"محل تجزئة","Wholesale distributor":"موزع جملة","Online store":"متجر إلكتروني","Other":"أخرى",
+"Please fill the required fields: shop, contact, phone, city and address.":"من فضلك املأ الحقول المطلوبة: المحل، المسؤول، الهاتف، المدينة والعنوان.",
+"Place order":"إرسال الطلب","Back":"رجوع",
+"No online payment. Our team confirms stock, delivery and the final total on WhatsApp before anything ships.":"لا يوجد دفع إلكتروني. يؤكد فريقنا المخزون والتوصيل والإجمالي النهائي على واتساب قبل أي شحن.",
+"Tap the button to send the full order sheet to our team on WhatsApp. We confirm stock, delivery cost and the final total, then the order goes into production.":"اضغط الزر لإرسال ورقة الطلب كاملة إلى فريقنا على واتساب. نؤكد المخزون وتكلفة التوصيل والإجمالي النهائي، ثم يدخل الطلب الإنتاج.",
+"Send order on WhatsApp":"أرسل الطلب على واتساب","Copy order text":"انسخ نص الطلب",
+"Order saved in “My orders” on this device. Online accounts and live tracking are part of the next stage of the platform.":"تم حفظ الطلب في «طلباتي» على هذا الجهاز. الحسابات الإلكترونية والتتبع المباشر جزء من المرحلة القادمة من المنصة.",
+"Order text copied":"تم نسخ نص الطلب",
+"Awaiting confirmation":"في انتظار التأكيد","Resend on WhatsApp":"أعد الإرسال على واتساب",
+"No orders yet on this device.":"لا توجد طلبات على هذا الجهاز بعد.",
+"Your order sheet and order history live here once you place an order. Accounts with live tracking come with the next stage.":"ستظهر هنا ورقة طلبك وسجل طلباتك بعد إرسال أول طلب. الحسابات مع التتبع المباشر ستأتي في المرحلة القادمة.",
+"Fill your shop details and send them to the factory. Our team reviews the application and comes back to you on WhatsApp with your wholesale prices.":"املأ بيانات محلك وأرسلها إلى المصنع. يراجع فريقنا الطلب ويرد عليك على واتساب بأسعار الجملة الخاصة بك.",
+"Full name *":"الاسم بالكامل *","WhatsApp number *":"رقم واتساب *","Email":"البريد الإلكتروني","City *":"المدينة *","Governorate *":"المحافظة *",
+"Send application on WhatsApp":"أرسل الطلب على واتساب",
+"Accounts stay pending until the factory approves them. Approval and login are part of the next stage of the platform — until then applications are handled on WhatsApp.":"تبقى الحسابات قيد الانتظار حتى يعتمدها المصنع. الاعتماد وتسجيل الدخول جزء من المرحلة القادمة من المنصة، وحتى ذلك الحين تُعالج الطلبات عبر واتساب.",
+"Please fill all required fields.":"من فضلك املأ كل الحقول المطلوبة.",
+"Application ready — send it in WhatsApp and our team will review it.":"الطلب جاهز، أرسله على واتساب وسيراجعه فريقنا.",
+"Colour":"اللون"
+};
+window.__P=[
+[/^(\d+) of (\d+) styles$/,function(m,a,b){return a+' من '+b+' ستايل'}],
+[/^MOQ (\d+) pieces$/,function(m,n,pcs){return 'الحد الأدنى '+pcs(n)}],
+[/^MOQ (\d+)$/,function(m,n){return 'الحد الأدنى '+n}],
+[/^\/ piece · from ([\d,]+) EGP at (\d+)\+$/,function(m,x,n){return '/ للقطعة · من '+x+' ج.م عند '+n+'+'}],
+[/^(\d+) in stock$/,function(m,n){return n+' متوفر'}],
+[/^(\d+)–(\d+) pieces$/,function(m,a,b){return a+'–'+b+' قطعة'}],
+[/^(\d+)\+ pieces$/,function(m,a){return a+'+ قطعة'}],
+[/^(\d+) pieces$/,function(m,n,pcs){return pcs(n)}],
+[/^(\d+) pieces · ([\d,]+) EGP$/,function(m,a,b,pcs){return pcs(a)+' · '+b+' ج.م'}],
+[/^Minimum order for this style is (\d+) pieces — add (\d+) more\.$/,function(m,a,b){return 'الحد الأدنى لطلب هذا الستايل '+a+' قطعة، أضف '+b+' قطعة أخرى.'}],
+[/^Add (\d+) more pieces to reach ([\d,]+) EGP per piece\.$/,function(m,a,b){return 'أضف '+a+' قطعة أخرى لتصل إلى '+b+' ج.م للقطعة.'}],
+[/^(.+) added to your order sheet$/,function(m,n,pcs,T){return 'تمت إضافة '+T(n)+' إلى ورقة الطلب'}],
+[/^([\d,]+) EGP \/ piece$/,function(m,x){return x+' ج.م / للقطعة'}],
+[/^([\d,]+) EGP$/,function(m,x){return x+' ج.م'}],
+[/^[−-] ([\d,]+) EGP$/,function(m,x){return '− '+x+' ج.م'}],
+[/^Below MOQ \((\d+)\)$/,function(m,n){return 'أقل من الحد الأدنى ('+n+')'}],
+[/^Size (\w+)$/,function(m,n){return 'المقاس '+n}],
+[/^(.+) needs (\d+) pieces \(you have (\d+)\)$/,function(m,n,a,b,pcs,T){return T(n)+' يحتاج '+pcs(a)+' (لديك '+b+')'}],
+[/^(.+) — (\d+) pcs @ ([\d,]+) EGP$/,function(m,n,a,b,pcs,T){return T(n)+' — '+a+' قطعة × '+b+' ج.م'}],
+[/^Order (STW-[\d-]+) is ready to send$/,function(m,id){return 'الطلب '+id+' جاهز للإرسال'}],
+[/^([^(),]+) \((\d+)\) \+(\d+) more$/,function(m,n,q,k,pcs,T){return T(n)+' ('+q+') +'+k+' أخرى'}],
+[/^([^(),]+) \((\d+)\)$/,function(m,n,q,pcs,T){return T(n)+' ('+q+')'}]
+];
+(function(){
+var cats={};
+window.__onLang=function(l){
+  try{
+    
+    var msg=l==='ar'?'مرحبًا ستوري، أرغب في أسعار الجملة والمجموعة الحالية.':'Hello STORY — I would like wholesale prices and the current collection.';
+    var j=l==='ar'?'مرحبًا ستوري، أرغب في التسجيل كشريك جملة.':'Hello STORY — I want to register as a wholesale partner.';
+    if(typeof wa==='function'){$('#waFoot').href=wa(msg);$('#waJoin').href=wa(j)}
+  }catch(e){}
+};
+window.orderTextAr=function(o){
+  var T=window.trS=window.trS, CUR='ج.م';
+  var t='ستوري للجملة — طلب '+o.id+'\n'+o.date+'\n\n';
+  t+='المحل: '+o.shop+'\nالمسؤول: '+o.name+'\nالهاتف: '+o.phone+(o.wa?' / واتساب: '+o.wa:'')+'\nالمدينة: '+o.city+'\nالعنوان: '+o.addr+'\nنوع النشاط: '+o.type+'\n';
+  if(o.notes) t+='ملاحظات: '+o.notes+'\n';
+  t+='\nالأصناف\n';
+  o.items.forEach(function(it){t+='• '+it.sku+' '+T(it.name)+' — '+T(it.color)+' / '+it.size+' — '+it.qty+' قطعة × '+it.unit+' = '+(it.qty*it.unit)+' '+CUR+'\n'});
+  t+='\nإجمالي القطع: '+o.pieces+'\nخصم الكمية: '+o.saving+' '+CUR+'\nالإجمالي: '+o.total+' '+CUR+'\n';
+  return t;
+};
+window.joinTextAr=function(g,$){
+  return 'ستوري للجملة — طلب شراكة\n\nالاسم: '+g('j_name')+'\nالمحل: '+g('j_shop')+'\nالهاتف: '+g('j_phone')+'\nواتساب: '+g('j_wa')+'\nالبريد: '+(g('j_email')||'—')+'\nالمدينة: '+g('j_city')+'\nالمحافظة: '+g('j_gov')+'\nالعنوان: '+g('j_addr')+'\nنوع النشاط: '+$('#j_type').value+'\n\nمن فضلكم راجعوا طلبي لفتح حساب جملة.';
+};
+})();
+
+(function(){
+var KEY='story_lang';
+var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+var LANG=saved||((navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en');
+var D=window.__D||{}, P=window.__P||[];
+var AD='٠١٢٣٤٥٦٧٨٩';
+function fixDigits(s){
+  return s.replace(/(\d),(?=\d{3}(?!\d))/g,'$1٬').replace(/([A-Z]{2,4}-[\d-]+)|(\d)/g,function(m,tok,d){return tok?tok:AD[d]});
+}
+function pcs(n){n=+n;return n===1?'قطعة واحدة':n===2?'قطعتان':(n>=3&&n<=10)?n+' قطع':n+' قطعة'}
+window.__pcs=pcs;
+function money(x){return x+' ج.م'}
+var NAMES=window.__NAMES||[];
+function T(s){return tx(s)}
+window.trS=function(s){return LANG==='ar'?tx(s):s};
+function conv(c){
+  var n=c.replace(/\s+/g,' ');
+  if(D.hasOwnProperty(n)) return fixDigits(D[n]);
+  if(/^[\d.,\s%+\u2212\-·/:]+$/.test(n)&&/\d/.test(n)) return fixDigits(n);
+  for(var i=0;i<P.length;i++){var m=n.match(P[i][0]);if(m) return fixDigits(P[i][1].apply(null,m.concat([pcs,T,money])))}
+  var seps=[' · ',' — ',', '];
+  for(var k=0;k<seps.length;k++){
+    var sp=seps[k];
+    if(n.indexOf(sp)>-1){
+      var parts=n.split(sp),out=parts.map(conv),ch=false;
+      for(var j=0;j<parts.length;j++){if(out[j]!==parts[j])ch=true}
+      if(ch) return out.join(sp);
+    }
+  }
+  if(/\bEGP\b/.test(n)) return fixDigits(n.replace(/\bEGP\b/g,'ج.م'));
+  return c;
+}
+function tx(s){
+  if(typeof s!=='string') return s;
+  var lead=s.match(/^\s*/)[0],trail=s.match(/\s*$/)[0],core=s.trim();
+  if(!core) return s;
+  var r=conv(core);
+  return r===core?s:lead+r+trail;
+}
+var tstore=new WeakMap(), astore=new WeakMap();
+var ATTRS=['placeholder','title','aria-label','alt'];
+var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1};
+function procText(n){
+  if(LANG!=='ar') return;
+  var p=n.parentNode; if(!p||SKIP[p.nodeName]) return;
+  var st=tstore.get(n); if(st&&n.data===st.ar) return;
+  var en=n.data, ar=tx(en);
+  if(ar!==en){tstore.set(n,{en:en,ar:ar});n.data=ar}
+}
+function procAttrs(el){
+  if(LANG!=='ar'||!el.getAttribute) return;
+  for(var i=0;i<ATTRS.length;i++){
+    var a=ATTRS[i]; if(!el.hasAttribute(a)) continue;
+    var m=astore.get(el)||{}; var st=m[a], cur=el.getAttribute(a);
+    if(st&&cur===st.ar) continue;
+    var ar=tx(cur);
+    if(ar!==cur){m[a]={en:cur,ar:ar};astore.set(el,m);el.setAttribute(a,ar)}
+  }
+}
+function walk(root,fn,fa){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n;
+  while((n=w.nextNode())) fn(n);
+  if(fa){var els=root.querySelectorAll?root.querySelectorAll('*'):[];for(var i=0;i<els.length;i++)fa(els[i]);if(root.nodeType===1)fa(root)}
+}
+function restoreAll(){
+  walk(document.body,function(n){var st=tstore.get(n);if(st&&n.data===st.ar)n.data=st.en},function(el){
+    var m=astore.get(el);if(!m)return;
+    for(var a in m){if(el.getAttribute(a)===m[a].ar)el.setAttribute(a,m[a].en)}
+  });
+}
+var obs=new MutationObserver(function(ms){
+  if(LANG!=='ar') return;
+  ms.forEach(function(m){
+    if(m.type==='characterData') procText(m.target);
+    else if(m.type==='attributes') procAttrs(m.target);
+    else m.addedNodes.forEach(function(nd){
+      if(nd.nodeType===3) procText(nd);
+      else if(nd.nodeType===1) walk(nd,procText,procAttrs);
+    });
+  });
+});
+var TITLE_EN=document.title;
+var css=document.createElement('style');
+css.textContent='html[dir=rtl] *{letter-spacing:0!important}'
++'html[dir=rtl] body,html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select,html[dir=rtl] textarea,html[dir=rtl] .sans{font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,serif}'
++'html[dir=rtl] em{font-style:normal}'
++'html[dir=rtl] .brand,html[dir=rtl] .logo,html[dir=rtl] .logo span{direction:ltr;unicode-bidi:isolate}'
++'html[dir=rtl] #intro,html[dir=rtl] #loader{direction:ltr}'
++'html[dir=rtl] .drawer{inset-inline-end:auto;left:auto;right:0;border-inline-start:0;border-left:1px solid var(--line)}'
++'html[dir=rtl] input[data-q],html[dir=rtl] input[data-cq]{direction:ltr}'
++'.langbtn{background:transparent;border:1px solid #3a3a42;color:#c9ccd3;padding:.42rem .8rem;font-size:.72rem;border-radius:2px;cursor:pointer;line-height:1;white-space:nowrap;font-family:Helvetica,Arial,sans-serif}'
++'.langbtn:hover{border-color:#c1121f;color:#fff}'
++'html[dir=rtl] .langbtn{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:.8rem}';
+document.head.appendChild(css);
+var btn=document.createElement('button');
+btn.className='langbtn';btn.id='langBtn';btn.type='button';
+btn.setAttribute('data-nolang','1');
+function place(){
+  var host=document.querySelector('.acts')||document.querySelector('nav .icons');
+  if(host) host.insertBefore(btn,host.firstChild);
+}
+place();
+function setLang(l,init){
+  LANG=l;
+  try{localStorage.setItem(KEY,l)}catch(e){}
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  btn.textContent=l==='ar'?'English':'العربية';
+  btn.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');
+  if(l==='ar'){
+    walk(document.body,procText,procAttrs);
+    document.title=tx(TITLE_EN)||TITLE_EN;
+    var t=D[TITLE_EN];if(t)document.title=t;
+  }else{
+    restoreAll();document.title=TITLE_EN;
+  }
+  if(window.__onLang) window.__onLang(l);
+}
+btn.onclick=function(){setLang(LANG==='ar'?'en':'ar')};
+window.STORY_LANG=function(){return LANG};
+obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+setLang(LANG,true);
+})();
+
+var __ot=orderText;orderText=function(o){return STORY_LANG()==='ar'?orderTextAr(o):__ot(o)};
 </script>
 </body>
 </html>
